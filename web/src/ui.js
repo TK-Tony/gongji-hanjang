@@ -154,9 +154,9 @@
   }
   function digest() {
     const w = S.work, msgs = GJ.filterRecent(RAW, now(), w.days);
-    const r = GJ.maskNotices(GJ.splitNotices(msgs));
+    const short = [], r = GJ.maskNotices(GJ.splitNotices(msgs, short));
     const before = w.notices.map((n) => n.text).join("\u0001");
-    w.msgCount = msgs.length; w.notices = r.notices; w.counts = r.counts; w.all = RAW.length;
+    w.short = GJ.maskNotices(short.map((m) => Object.assign({ original: null }, m))).notices.map((m) => m.text.slice(0, 120)); w.msgCount = msgs.length; w.notices = r.notices; w.counts = r.counts; w.all = RAW.length;
     if (before !== r.notices.map((n) => n.text).join("\u0001")) { w.items = {}; $("ans").value = ""; $("ans-msg").replaceChildren(); }
     saveWork(); renderPut(); renderSheet();
   }
@@ -350,7 +350,8 @@
     sec("anytime", "언제든 신청할 수 있는 것", null);
     sec("upcoming", "곧 열리는 것", null);
     const f = [fold("none", "해당 없음", P.none, why.none), fold("closed", "마감", P.closed, why.closed), fold("read", "읽기만", P.read, why.read), fold("ad", "광고", P.ad, why.ad),
-      read > 0 && fold("lost", "GPT가 아직 읽지 않은 공지", lost, () => "2번에서 이 공지가 든 답을 더 붙여 넣어 주세요.")].filter(Boolean);
+      read > 0 && fold("lost", "GPT가 아직 읽지 않은 공지", lost, () => "2번에서 이 공지가 든 답을 더 붙여 넣어 주세요."),
+      fold("short", "짧아서 공지로 보지 않은 글", (w.short || []).map((title) => ({ title })), () => "할 일이 있는지 직접 봐 주세요.")].filter(Boolean);
     if (f.length) put(box, h("section", { class: "sec" }, h("h3", {}, "뺀 것과 그 이유"), f));
     if (keep) box.focus({ preventScroll: true });
     renderPrint(P);

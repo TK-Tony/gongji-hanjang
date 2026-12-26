@@ -232,7 +232,7 @@
   const TITLE_HEAD = /^[[【<《「★☆📢📣🚨🔔‼❗]/u, TITLE_TAIL = /(?:모집|안내|공지|공고|신청|알림)[\s\])】>!~‼❗]*$|(?:모집|신청)(?:합니다|받습니다|해요|받아요)[\s!~‼❗.]*$/;
   const isTitle = (t) => !t.includes("\n") && (TITLE_HEAD.test(t) || TITLE_TAIL.test(t)) && !isChat(t);
   // 60자가 안 되는 글은 할 일을 나타내는 말과 날짜·기한·링크가 함께 있어야 공지로 본다
-  const S_ACT = /신청|모집|제출|마감|접수|등록|설문|투표|납부|이수|선착순/;
+  const S_ACT = /신청|모집|제출|마감|접수|등록|설문|투표|납부|이수|선착순|응답|회신|답장|답변|참여|참석|수요\s*조사/;
   const S_WHEN = /\d{1,2}\s*(?:월|[./])\s*\d{1,2}|\d{1,2}\s*일(?![가-힣])|\d{1,2}\s*시(?!간)|\d{1,2}:\d{2}|까지|오늘|내일|금일|익일|자정|정오|[월화수목금토일]요일|D\s*-\s*(?:\d|day)/i;
   const S_TALK = /[?？]|(?:^|[\s,.])(?:저는|저도|저|제가|나|나도|난|내가|혹시|어디|어디서|언제|언제까지|뭐|누가|누구|왜|어떻게|방금|아까|근데|그럼|아마|다들|오|아|헐|와|앗)(?=[\s,.!~]|$)|(?:했|냈|봤)(?:는데|어요|어|네|죠|지)|[됐었았]는데|(?:인가|건가|될까)(?:요|(?![가-힣]))|맞죠|맞지|같아|같은데|더라|거든|잖아|려고|안\s*돼|못\s*했|몰라|모르겠|[ㅋㅎㅠㅜㄷㅇㄱㄴ]{2,}|(?:죠|네요|군요|래요|대요|는데|구나|나봐|돼|듯|이야|거야|하지|겠지|이지|냐)[\s!.~^ㅋㅎㅠㅜ]*$/;
   const isShort = (t) => S_ACT.test(t) && !t.startsWith("톡게시판 '투표 종료'") && (S_WHEN.test(t) || urlsOf(t).length > 0) && !S_TALK.test(t) && !isChat(t);
@@ -241,7 +241,7 @@
     return e >= 40 && k < (k + e) * 0.05;
   }
 
-  function splitNotices(messages) {
+  function splitNotices(messages, skipped) { // skipped 배열을 주면 짧아서 공지로 보지 않은 글을 담는다
     const list = (messages || []).filter((m) => !/^(?:파일|File): [^\n]*$/.test(m.text)); // 첨부 파일 이름만 있는 줄
     const mins = (x) => (x.date && x.time ? toMs(x.date + "T" + x.time) / 6e4 : null);
     const near = (a, b, gap) => a.sender === b.sender && (mins(a) == null || mins(b) == null || (mins(b) >= mins(a) && mins(b) - mins(a) <= gap));
@@ -266,6 +266,7 @@
         last = { date: m.date || null, time: m.time || null, sender: m.sender || null, text: (withHead ? head.text + "\n" : "") + m.text, last: m };
         cand.push(last);
       } else if (extra) add();
+      else if (skipped && rest.length >= 6 && !isChat(m.text)) skipped.push(m);
       head = null; prev = m;
     });
     // 올라온 순서대로면 45일이 지난 묶음은 더 볼 필요가 없다
@@ -977,10 +978,11 @@
   const isDated = (x) => !!(x.res.start || x.res.deadline);
   // 제목 줄과 그 아래 한 줄. 홀수 번째 조각을 강조한다
   function headline(P, total, read) {
+    const both = (k) => { const a = P[k].filter((x) => x.type === "notice").length, b = P[k].length - a; return a && b ? "(공지 " + a + "개·혜택 " + b + "개)" : ""; };
     const n = (k) => P[k].length, ready = n("benefits") + P.anytime.filter((x) => x.res.verdict === "가능").length;
     return {
       title: read ? ["공지 " + total + "개 중 ", "할 일 " + n("todo") + "개"] : ["지금 조건으로 받을 수 있는 ", "혜택 " + ready + "개"],
-      sub: [read && n("benefits") && "받을 수 있는 혜택 " + n("benefits") + "개", n("check") && "확인하면 되는 것 " + n("check") + "개", n("anytime") && "언제든 되는 혜택 " + n("anytime") + "개", n("upcoming") && "곧 열리는 것 " + n("upcoming") + "개"].filter(Boolean).join(", ")
+      sub: [read && n("benefits") && "받을 수 있는 혜택 " + n("benefits") + "개", n("check") && "확인하면 되는 것 " + n("check") + "개" + both("check"), n("anytime") && "언제든 되는 혜택 " + n("anytime") + "개" + both("anytime"), n("upcoming") && "곧 열리는 것 " + n("upcoming") + "개" + both("upcoming")].filter(Boolean).join(", ")
     };
   }
   // 근거로 보여 줄 원문 한 문장
@@ -1032,7 +1034,7 @@
       L.push("BEGIN:VEVENT", "UID:" + hash(name + "|" + date + "|" + (begin ? "s" : "e")) + "@gongji-hanjang", "DTSTAMP:" + utc(now));
       if (timed) L.push("DTSTART:" + utc(toMs(date + "T" + time)), "DTEND:" + utc(toMs(date + "T" + time)));
       else L.push("DTSTART;VALUE=DATE:" + date.replace(/-/g, ""), "DTEND;VALUE=DATE:" + addDays(date, 1).replace(/-/g, ""));
-      L.push("SUMMARY:" + esc(guess + (begin ? "[신청 시작] " : "[마감] ") + name));
+      L.push("SUMMARY:" + esc(guess + (begin ? "[신청 시작] " : isTime(time) ? "[마감 " + time + "] " : "[마감] ") + name));
       L.push("DESCRIPTION:" + esc([act && "할 일: " + act, isTime(time) && "마감 시각: " + time, url && "출처: " + url, "공지한장에서 만든 일정이에요. 날짜는 원문에서 한 번 더 확인해 주세요."].filter(Boolean).join("\n")));
       if (/^https?:\/\/\S+$/i.test(url || "")) L.push("URL:" + url);
       L.push("TRANSP:TRANSPARENT");

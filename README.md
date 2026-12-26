@@ -6,7 +6,7 @@
 
 ![결과 화면. 공지 20개 중 할 일 11개가 남은 날, 할 일, 마감, 근거 원문 순서로 나온다](docs/result-desktop.png)
 
-화면 속 공지는 모두 지어낸 예시예요. [휴대전화 화면](docs/result-mobile.png), [인쇄한 A4 한 장](docs/print-a4.png), [웹 페이지](docs/web-app.png)도 볼 수 있어요.
+화면 속 공지는 모두 지어낸 예시예요. 조건을 덜 알려 주면 할 일 일부가 ‘확인하면 되는 것’으로 가서 개수가 달라져요. [휴대전화 화면](docs/result-mobile.png), [인쇄한 A4 한 장](docs/print-a4.png), [웹 페이지](docs/web-app.png)도 볼 수 있어요.
 
 ## 쓰는 법
 

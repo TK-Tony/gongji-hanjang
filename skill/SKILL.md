@@ -15,7 +15,7 @@ description: 서울대생의 카카오톡 공지방 내보내기(.txt)나 공지
 3. **옮기기.** `work/items.template.json`(id와 링크가 들어 있는 틀)의 칸을 채워 `work/items.json`으로 저장한다. 정규식이나 키워드로 대충 뽑지 말고 본문을 직접 읽는다.
 4. **대조.** `python scripts/gongji.py check work/items.json --notices work/notices.json`. 지적된 항목은 원문을 다시 읽고 고친 뒤 한 번 더 돌린다. 원문 자체의 요일이 틀린 것은 고치지 말고 둔다.
 5. **판정.** `python scripts/gongji.py judge work/items.json --notices work/notices.json --profile profile.json --benefits benefits.json --out work` (혜택이 필요 없으면 --benefits를 뺀다). 혜택만 물으면 2~4를 건너뛰고 `python scripts/gongji.py judge --profile profile.json --benefits benefits.json --out work`만 돌린다.
-6. **보여주기.** judge가 출력한 한 장을 표와 순서 그대로 보여준다("저장:" 줄만 뺀다). 새로 꾸미거나 줄이거나 다시 거르지 않는다. "이번 주 할 일"은 이번 주에 **올라온** 공지에서 나온 할 일이다. 마감이 다음 주 이후여도 빼지 않는다. 이어서 `한장.html`(인쇄하면 A4 한 장)과 `한장.ics`(캘린더)를 내려받게 한다. "확인하면 되는 것"과 "언제든 신청할 수 있는 것"의 질문 전체는 `work/result.json`의 questions에 있다. 학생이 답하면 {"질문 그대로": true 또는 false}를 answers.json에 적고 --answers answers.json으로 다시 판정한다.
+6. **보여주기.** judge가 출력한 한 장을 표와 순서 그대로 보여준다("저장:" 줄만 뺀다). 새로 꾸미거나 줄이거나 다시 거르지 않는다. 언제부터 언제까지 올라온 공지인지는 judge가 적은 기간을 그대로 쓴다. 짧아서 공지로 보지 않은 글에 할 일이 있으면 맨 끝에 한 줄로 알려 준다. "이번 주 할 일"은 이번 주에 **올라온** 공지에서 나온 할 일이다. 마감이 다음 주 이후여도 빼지 않는다. 이어서 `한장.html`(인쇄하면 A4 한 장)과 `한장.ics`(캘린더)를 내려받게 한다. "확인하면 되는 것"과 "언제든 신청할 수 있는 것"의 질문 전체는 `work/result.json`의 questions에 있다. 학생이 답하면 {"질문 그대로": true 또는 false}를 answers.json에 적고 --answers answers.json으로 다시 판정한다.
 
 ## 옮기는 규칙
 - id는 그대로, 공지 하나에 객체 하나. 빠뜨리거나 합치지 않는다.

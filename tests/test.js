@@ -193,6 +193,12 @@ t("소개말 속 이름을 가린다", () => { const f = (x) => G.maskPII(x).tex
 t("신청서 링크를 소개 자료보다 앞에 둔다", () => { const s = "소개: https://drive.google.com/file/d/abc/view\n홈: https://example.com/home\n지원 링크: https://example.com/apply\n폼 https://forms.gle/xyz"; deep(G.safeLinks({ links: ["https://drive.google.com/file/d/abc/view", "https://example.com/home", "https://example.com/apply", "https://forms.gle/xyz"] }, s), ["https://forms.gle/xyz", "https://example.com/apply", "https://example.com/home", "https://drive.google.com/file/d/abc/view"]); });
 t("마감도 조건도 없으면 원문 첫 줄을 근거로", () => { eq(G.evidence({ item: { deadline_quote: null }, res: { reasons: [] }, src: { text: "\n[자유발언자 모집]\n본문" } }), "[자유발언자 모집]"); });
 
+const one = (text, i) => ({ date: "2026-12-2" + i, time: "10:00", sender: "학생회" + i, text });
+t("링크 없는 짧은 응답 요청도 공지로 본다", () => { const sk = [], n = G.splitNotices([one("실습비 환불 방식 의견을 12월 28일까지 이 방에 응답해 주세요.", 1)], sk); eq(n.length, 1); eq(sk.length, 0); });
+t("짧아서 뺀 글은 따로 남긴다", () => { const sk = [], n = G.splitNotices([one("오늘 과방 청소로 오후에는 문을 닫습니다.", 1), one("네 감사합니다", 2)], sk); eq(n.length, 0); deep(sk.map((x) => x.text), ["오늘 과방 청소로 오후에는 문을 닫습니다."]); });
+t("제목 아래 줄에서 공지와 혜택 수를 나눠 적는다", () => { const P = sheet(note({ manual_checks: ["들었나요?"] }), ben({ id: "a", manual_checks: ["들었나요?"] }, { end: "2026-12-31" })); eq(G.headline(P, 1, 1).sub, "확인하면 되는 것 2개(공지 1개·혜택 1개)"); });
+t("ics: 자정 마감은 제목에 시각을 적는다", () => { const u = G.toICS([note({ title: "생활비 지원", deadline: "2026-12-31", deadline_time: "24:00" })], { now: NOW }); ok(u.includes("SUMMARY:[마감 24:00] 생활비 지원")); ok(u.includes("DTSTART;VALUE=DATE:20261231")); });
+
 /* 예시 자료 전체 흐름: 여러 날짜에서 */
 ["2026-12-26T12:00", "2027-02-28T23:50", "2027-12-31T00:10"].forEach((now) => t("예시 전체 흐름 " + now, () => {
   const s = sample(now), n = G.maskNotices(G.splitNotices(G.parseKakao(s.kakao))), a = G.parseAnswer(s.answer);
