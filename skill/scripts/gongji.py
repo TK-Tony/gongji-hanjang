@@ -579,10 +579,10 @@ def source_of(n):
 
 # ---------------------------------------------------------------- 개인정보 가리기
 SUR = "김이박최정강조윤장임한오서신권황안송류전홍고문양손배백허유남심노하곽성차주우구민진지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국어은편용나라봉피태경범"
-NOT_NAME = re.compile("(?:이메일|이용|이공|이과|이후|이번|이상|이하|이곳|전화|전체|전공|전산|조교|하단|상단|신청|신입|안내|공지|공과|공무|공동|주최|주관|주중|주소|기획|기타|기관|구글|구독|오픈|오전|오후|카톡|문자|문의|문화|본인|본부|인사|인문|인스타|장학|한국|서울|소속|성적|성함|성명|성별|선택|선발|연구|연락|연장|원본|지원|지참|지도|진행|진로|현장|현재|방문|방법|제출|제목|국제|국어|은행|금융|금액|명단|최우수|설문|채용|천원|용지|표시|위치|위원|도서|도움|석사|남은|여러|우리|우편|소수|임해|유선|유의|정보|정규|정원|최종|최대|강의|강연|강사|고객|고시|노트|노션|허가|양식|양일|배정|배포|심사|심리|송금|임원|임시|백신|황금|손해|변경|추가|추후|추천|추첨|나머|나중|나이|라운|라이|라인|라벨|봉사|봉투|피드|피아|태블|태그|경영|경제|경기|경우|경력|경험|범위|이미지|이벤트|신분증|성적표|주민등|주민번|주민센|금요일|수요일|목요일|이력서|소개서|신입생|유학생|고학년|차상위|비공개|구성원|추첨자|박사님|주무관|선생님|이사장|이사님|원장님|국장님|차장님|주임님|전문가|기획자|도우미|안무가|(?:전원|문제|공통|선배|후배|지역|제한|공개|오늘|미정|주말|평일|이름|한명|이달|한달|명함|박사|주임|원장|국장|차장|이사|선생)$)")
+NOT_NAME = re.compile("(?:이메일|이용|선거|선출|공고|모집|이공|이과|이후|이번|이상|이하|이곳|전화|전체|전공|전산|조교|하단|상단|신청|신입|안내|공지|공과|공무|공동|주최|주관|주중|주소|기획|기타|기관|구글|구독|오픈|오전|오후|카톡|문자|문의|문화|본인|본부|인사|인문|인스타|장학|한국|서울|소속|성적|성함|성명|성별|선택|선발|연구|연락|연장|원본|지원|지참|지도|진행|진로|현장|현재|방문|방법|제출|제목|국제|국어|은행|금융|금액|명단|최우수|설문|채용|천원|용지|표시|위치|위원|도서|도움|석사|남은|여러|우리|우편|소수|임해|유선|유의|정보|정규|정원|최종|최대|강의|강연|강사|고객|고시|노트|노션|허가|양식|양일|배정|배포|심사|심리|송금|임원|임시|백신|황금|손해|변경|추가|추후|추천|추첨|나머|나중|나이|라운|라이|라인|라벨|봉사|봉투|피드|피아|태블|태그|경영|경제|경기|경우|경력|경험|범위|이미지|이벤트|신분증|성적표|주민등|주민번|주민센|금요일|수요일|목요일|이력서|소개서|신입생|유학생|고학년|차상위|비공개|구성원|추첨자|박사님|주무관|선생님|이사장|이사님|원장님|국장님|차장님|주임님|전문가|기획자|도우미|안무가|(?:전원|문제|공통|선배|후배|지역|제한|공개|오늘|미정|주말|평일|이름|한명|이달|한달|명함|박사|주임|원장|국장|차장|이사|선생)$)")
 NOT_END = re.compile(r"(?:[팀과처실폼톡]|센터|학회|학부|대학|부서|메일|채팅|링크|게시판|홈페이지|사무|참고|참조|으로|에서|까지|바랍|주세)\Z")
 TWO_SUR = re.compile("남궁|황보|제갈|사공|선우|서문|독고")
-TITLE = r"(?:(?:[가-힣A-Za-z]{0,8}(?:조교|회장|부회장|팀장|국장|부장|위원장|매니저|연구원|주무관|선생님|실장|대표))\s+)?"
+TITLE = r"(?:(?:(?:\d{1,3}(?:기|대)\s*)?[가-힣A-Za-z]{0,8}(?:조교|회장|부회장|팀장|국장|부장|위원장|매니저|연구원|주무관|선생님|실장|대표))\s+)?"
 T_PHONE, T_NAME, T_ID, T_ACC = "[전화번호 가림]", "[이름 가림]", "[학번 가림]", "[계좌 가림]"
 M_PC = rx(r"^\[(.+?)\](?= \[(?:(?:오전|오후|AM|PM) )?\d{1,2}:\d{2}(?: ?[AaPp][Mm])?\])", "m")
 M_MOBILE_EN = rx(r"^([A-Za-z]{3,9}\.? \d{1,2}, \d{4}(?:,| at)? \d{1,2}:\d{2}(?: ?[AaPp][Mm])?, )(.+?)(?= : )", "m")
@@ -599,6 +599,7 @@ M_WHOS_IN = rx(r"(^\s*|[,/·]\s*|(?:장|단|조교|위원|대표|팀원|국원|�
 M_NEAR = rx(r"((?:장|단|팀|대표|조교|위원|담당자?)\s+|(?:^|[^가-힣]))([가-힣]{3})(\s*(?:과장|부장|팀장|차장|대리|조교|실장|주무관|선생님|매니저)?\s*\(?\s*)(?=\[전화번호 가림\])")
 M_NEAR2 = rx(r"(^|[^가-힣])([가-힣]{2,4})(\s*[(:：,/\-]?\s*)(?=\[전화번호 가림\])")
 M_AFTER = rx(r"(\[(?:전화번호|계좌) 가림\]\s*[(,/]?\s*(?:예금주\s*:?\s*)?)(" + TITLE + r")([가-힣]{2,4})(?![가-힣])")
+M_INTRO = rx(r"((?:회장|의장|국장|위원장|단장|팀장|부장|실장|대표|총무|담당자)\s+)([가-힣]{3}|[가-힣]{2}(?=\s*(?:입니다|드림|올림)))(?=\s*(?:입니다|이에요|예요|드림|올림|님)|\s*[)\]】,·/]|\s*$)", "m")  # "학생회장 ○○○입니다"
 M_SENDER = rx(r"^([가-힣]{3,4})(?=[\s\d_(/.,-]|$)")
 # 명단: "선정자: 김민수, 이영희" / "선정자 명단\n1. 김민수\n2. 이영희" / "합격자 김민수, 이영희는"
 L_KEY = rx(r"(?:선정자|선발자|합격자|당첨자|수상자|담당(?:자|\s*조교)?|문의(?:처)?|대표(?:자)?)(?:\s*(명단|목록|성명|이름)|\s*(발표|안내|공지))?(\s*[\])】>]?\s*(?:은|는)?\s*[:：!.~\-–]*\s*)")
@@ -690,6 +691,7 @@ def mask_pii(text, senders=()):
     t = M_NEAR.sub(lambda m: m[1] + hit("name", T_NAME) + m[3] if m[2][0] in SUR and not NOT_END.search(m[2]) and m[2][-1] not in "장국" and (is_name(m[2]) or re.search("[가-힣]", m[1])) else m[0], t)
     t = M_NEAR2.sub(lambda m: m[1] + hit("name", T_NAME) + m[3] if is_name(m[2]) and len(m[2]) > 2 else m[0], t)
     t = M_AFTER.sub(lambda m: m[1] + m[2] + hit("name", T_NAME) if is_name(m[3]) and len(m[3]) == 3 else m[0], t)
+    t = M_INTRO.sub(lambda m: m[1] + hit("name", T_NAME) if is_name(m[2]) else m[0], t)
     for full in senders:
         s = M_SENDER.search(full or "")
         if s and is_name(s[1]):
@@ -1088,7 +1090,22 @@ def link_in(l, src):
 def safe_links(item, source):
     src = squeeze(source)
     out = [l if re.match(r"(?i)https?://", l) else "https://" + l for l in map(clean_url, item.get("links") or []) if link_in(l, src)]
-    return [l for l in out if IS_URL.search(l)]
+    return sorted((l for l in out if IS_URL.search(l)), key=lambda l: link_rank(l, source))
+
+
+FORM_URL = rx(r"^https?://(?:forms\.gle/|docs\.google\.com/forms/|forms\.office\.com/|(?:form|naver)\.(?:naver\.com|me)/|(?:www\.)?(?:walla\.my|tally\.so|typeform\.com|moaform\.com)/)", "i")
+SIDE_URL = rx(r"^https?://(?:drive\.google\.com/file/|(?:www\.)?(?:instagram\.com|youtube\.com|facebook\.com|blog\.naver\.com)/|youtu\.be/)", "i")
+APPLY_NEAR = rx(r"(?:신청|지원|접수|등록|응답|참여|설문|제출|투표)[^\n]{0,24}\n?[^\n]{0,24}$")
+
+
+def link_rank(l, source):
+    """신청서로 바로 가는 링크를 앞에. 소개 자료와 SNS는 뒤로."""
+    if FORM_URL.search(l):
+        return 0
+    if SIDE_URL.search(l):
+        return 3
+    i = source.find(re.sub(r"(?i)^https?://", "", l))
+    return 1 if i >= 0 and APPLY_NEAR.search(re.sub(r"(?i)https?://$", "", source[max(0, i - 60):i])) else 2
 
 
 IS_URL = rx(r"^https?:\/\/[^\s]+$", "i")
@@ -1401,9 +1418,15 @@ def headline(P, total, read):
     return {"title": title, "sub": ", ".join("%s %d개" % (t, n[k]) for k, t in parts if n[k])}
 
 
+def first_line(x):
+    """마감도 조건도 없는 공지는 원문 첫 줄을 근거로 보여 준다."""
+    t = trim(next((l for l in ((x.get("src") or {}).get("text") or "").split("\n") if re.search("[가-힣A-Za-z]", l)), ""))
+    return t if len(t) <= 60 else t[:59] + "…"
+
+
 def evidence(x):
     """근거로 보여 줄 원문 한 문장."""
-    return x["item"].get("deadline_quote") or next((r["quote"] for r in x["res"]["reasons"] if r["quote"] and not r.get("unverified")), "")
+    return x["item"].get("deadline_quote") or next((r["quote"] for r in x["res"]["reasons"] if r["quote"] and not r.get("unverified")), "") or first_line(x)
 
 
 def lines_of(s, n):
@@ -1580,12 +1603,12 @@ def to_markdown(P, meta, lim=10):
         return "".join(". 받는 것: %s%s%s" % (one(get_of(b)), link(b, "출처"), "".join(" / 더 확인: " + one(q) for q in b["res"]["questions"])) for b in x.get("same") or [])
 
     table("지금 할 일", "todo", ["남은 날", "할 일", "마감", "근거 원문"], lambda x: [
-        left(x), "**%s**: %s%s%s" % (one(name_of(x)), one(x["item"]["action"]), link(x, "신청"), also(x)), due(x), "“%s”" % one(evidence(x)) if evidence(x) else ""])
+        left(x), "**%s**: %s%s%s" % (one(name_of(x)), one(x["item"]["action"]), link(x, "바로 가기"), also(x)), due(x), "“%s”" % one(evidence(x)) if evidence(x) else ""])
     if meta["read"] and not P["todo"]:
         L.extend(["", "조건에 맞고 마감이 남은 일이 없어요."])
     table("받을 수 있는 혜택", "benefits", ["남은 날", "혜택", "마감", "받는 것"], lambda x: [left(x), "**%s**%s" % (one(name_of(x)), link(x, "출처")), due(x), one(get_of(x))])
     table("확인하면 되는 것", "check", ["남은 날", "이름", "마감", "확인할 것"], lambda x: [
-        left(x), "**%s**%s%s" % (one(name_of(x)), link(x, "출처" if x["type"] == "benefit" else "신청"), also(x)), due(x), one(ask_line(x))])
+        left(x), "**%s**%s%s" % (one(name_of(x)), link(x, "출처" if x["type"] == "benefit" else "바로 가기"), also(x)), due(x), one(ask_line(x))])
     best = best_missing(P)
     if best:
         L.append("\n‘%s’ 하나를 알려 주면 %d개의 조건이 풀려요." % (FIELDS[best[0]][0], best[1]))

@@ -189,6 +189,10 @@ t("ics: 시각은 UTC로, 종일은 날짜로", () => { ok(ics.includes("DTSTART
 t("ics: 알림 D-3·D-1, 마감 없는 것은 뺀다", () => { eq((ics.match(/BEGIN:VALARM/g) || []).length, 4); ok(ics.includes("TRIGGER:-P3D")); ok(ics.includes("TRIGGER:-P2DT15H")); eq((ics.match(/BEGIN:VEVENT/g) || []).length, 2); });
 t("ics: 같은 번호의 다른 공지가 서로 덮지 않는다", () => { const u = (x) => /UID:(.+)/.exec(G.toICS([note({ title: x })], { now: NOW }))[1]; ok(u("가") !== u("나")); eq(u("가"), u("가")); });
 
+t("소개말 속 이름을 가린다", () => { const f = (x) => G.maskPII(x).text; eq(f("안녕하세요, 학생회장 김민수입니다."), "안녕하세요, 학생회장 [이름 가림]입니다."); eq(f("010-1234-5678 (39기 회장 이영희)"), "[전화번호 가림] (39기 회장 [이름 가림])"); eq(f("대표 이미지, 학생회장 선거입니다."), "대표 이미지, 학생회장 선거입니다."); });
+t("신청서 링크를 소개 자료보다 앞에 둔다", () => { const s = "소개: https://drive.google.com/file/d/abc/view\n홈: https://example.com/home\n지원 링크: https://example.com/apply\n폼 https://forms.gle/xyz"; deep(G.safeLinks({ links: ["https://drive.google.com/file/d/abc/view", "https://example.com/home", "https://example.com/apply", "https://forms.gle/xyz"] }, s), ["https://forms.gle/xyz", "https://example.com/apply", "https://example.com/home", "https://drive.google.com/file/d/abc/view"]); });
+t("마감도 조건도 없으면 원문 첫 줄을 근거로", () => { eq(G.evidence({ item: { deadline_quote: null }, res: { reasons: [] }, src: { text: "\n[자유발언자 모집]\n본문" } }), "[자유발언자 모집]"); });
+
 /* 예시 자료 전체 흐름: 여러 날짜에서 */
 ["2026-12-26T12:00", "2027-02-28T23:50", "2027-12-31T00:10"].forEach((now) => t("예시 전체 흐름 " + now, () => {
   const s = sample(now), n = G.maskNotices(G.splitNotices(G.parseKakao(s.kakao))), a = G.parseAnswer(s.answer);
