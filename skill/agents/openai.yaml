@@ -1,0 +1,12 @@
+interface:
+  display_name: "공지한장"
+  short_description: "카톡 공지방 파일에서 내 할 일과 받을 수 있는 혜택만 마감순 한 장으로"
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+  brand_color: "#0f2e6b"
+  default_prompt: "이 카톡 공지방 파일에서 내가 할 일만 마감순으로 정리해 주세요."
+policy:
+  products:
+  - chatgpt
+  - codex
+  allow_implicit_invocation: true

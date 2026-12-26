@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 바깥으로 나가는 연결을 브라우저 수준에서 막는다 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>공지한장</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230F2E6B' d='M5 2h22v28H5z'/%3E%3Cpath stroke='%23fff' stroke-width='2.5' d='M10 10h12M10 16h12M10 22h7'/%3E%3C/svg%3E">
+<style>/*GJ:CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#sheet">한 장으로 바로 가기</a>
+<div id="app">
+  <header class="mast">
+    <div>
+      <h1>공지한장</h1>
+      <p>내 조건과 공지를 넣으면, 지금 할 일과 받을 수 있는 혜택만 한 장으로 정리해요.</p>
+    </div>
+    <button type="button" class="btn" id="btn-sample">예시로 보기</button>
+  </header>
+  <nav class="steps" aria-label="순서">
+    <a href="#me"><b>1</b> 내 조건</a>
+    <a href="#put"><b>2</b> 공지 넣기</a>
+    <a href="#sheet"><b>3</b> 한 장 <span id="nav-count"></span></a>
+  </nav>
+  <div id="sample-bar" class="samplebar" hidden>
+    <p><strong>예시 화면이에요.</strong> 여기 나온 공지와 사람은 모두 지어낸 거예요. 내가 적은 내용은 그대로 남아 있어요.</p>
+    <button type="button" class="btn" id="btn-sample-close">예시 닫기</button>
+  </div>
+  <main>
+    <section id="me" class="step" aria-labelledby="h-me">
+      <h2 id="h-me"><span>1</span>내 조건</h2>
+      <p class="lead">아는 것만 고르세요. 모르는 조건은 ‘모름’으로 두면 나중에 물어볼게요. 이 내용은 지금 쓰는 브라우저에만 저장돼요.</p>
+      <form id="form" autocomplete="off" novalidate></form>
+      <div class="after-form">
+        <p id="live" role="status"></p>
+        <button type="button" class="link" id="btn-wipe">적은 내용 모두 지우기</button>
+      </div>
+    </section>
+
+    <section id="put" class="step" aria-labelledby="h-put">
+      <h2 id="h-put"><span>2</span>공지 넣기</h2>
+      <p class="lead">공지가 없어도 혜택은 아래 한 장에 바로 나와요. 카톡 공지방의 할 일까지 보는 방법은 두 가지예요.</p>
+      <div class="way best">
+        <h3>ChatGPT Edu의 공지한장 스킬 <span>추천</span></h3>
+        <p>아래 링크에서 스킬을 한 번 추가해 두고, 새 채팅에 카톡 파일을 올려 “공지한장으로 이번 주 할 일만 정리해 주세요”라고 보내세요. 복사하고 붙여 넣을 일 없이 이 페이지와 똑같은 한 장을 받아요.</p>
+        <a class="btn main" id="gpt-open" target="_blank" rel="noopener noreferrer" hidden>ChatGPT Edu에서 공지한장 열기 (서울대 계정)</a>
+      </div>
+      <div class="way">
+        <h3>이 페이지에서 복사해 붙여 넣기</h3>
+        <p>공지한장 스킬을 쓸 수 없을 때는 평소 쓰는 AI 대화창으로도 할 수 있어요. 세 가지를 차례로 해 주세요.</p>
+      </div>
+      <ol class="sub">
+        <li>
+          <h3>카톡 대화를 가져와요</h3>
+          <p>카카오톡 공지방에서 ‘대화 내용 내보내기’를 하면 .txt 파일이 생겨요. 공지 글만 복사해 붙여 넣어도 돼요.</p>
+          <div id="drop" class="drop">
+            <label class="btn" for="file">파일 고르기</label>
+            <input type="file" id="file" class="vh" accept=".txt,.csv,text/plain,text/csv" multiple>
+            <span>또는 여기에 파일을 끌어다 놓으세요</span>
+          </div>
+          <label class="tl" for="raw">붙여 넣기</label>
+          <textarea id="raw" rows="4" spellcheck="false" placeholder="[이름] [오후 2:20] 공지 내용"></textarea>
+          <div class="row"><button type="button" class="btn" id="btn-raw">공지 찾기</button></div>
+          <div id="found" role="status"></div>
+        </li>
+        <li>
+          <h3>GPT에게 읽혀요</h3>
+          <p>아래 글을 복사해서 <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> 새 대화에 붙여 넣고 보내세요.</p>
+          <div id="parts"></div>
+        </li>
+        <li>
+          <h3>GPT의 답을 가져와요</h3>
+          <label class="tl" for="ans">GPT가 준 답 전체를 붙여 넣어 주세요</label>
+          <textarea id="ans" rows="4" spellcheck="false" placeholder='[{"id":"N001", … }]'></textarea>
+          <div class="row"><button type="button" class="btn main" id="btn-ans">한 장 만들기</button></div>
+          <div id="ans-msg" role="status"></div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="sheet" class="sheet" aria-labelledby="h-sheet" tabindex="-1"></section>
+  </main>
+  <footer>
+    <p>공지한장은 인터넷에 아무것도 보내지 않아요. GPT에는 직접 복사해 붙여 넣은 글만 전달되고, 그 글에서 전화번호와 담당자 이름은 먼저 가려요.</p>
+    <p>읽는 일은 AI가, 되는지 안 되는지는 정해진 규칙이 판단해요. 신청하기 전에 원문을 한 번 더 확인해 주세요. <span id="bdate"></span></p>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print" aria-hidden="true"></div>
+<noscript><p style="padding:1rem">이 페이지는 자바스크립트를 켜야 볼 수 있어요.</p></noscript>
+<script type="application/json" id="gj-benefits">/*GJ:BENEFITS*/</script>
+<script>/*GJ:ENGINE*/</script>
+<script>/*GJ:SAMPLE*/</script>
+<script>/*GJ:UI*/</script>
+</body>
+</html>

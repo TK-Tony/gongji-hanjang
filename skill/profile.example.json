@@ -1,0 +1,29 @@
+{
+ "_설명": "아는 것만 채우고 나머지는 null로 두세요. 이름, 학번, 전화번호는 적지 않아요.",
+ "birth_date": "2005-05-14",
+ "nationality": "KR",
+ "level": "학부",
+ "status": "재학",
+ "college": "공과대학",
+ "department": "컴퓨터공학부",
+ "next_year": 3,
+ "semesters_completed": 4,
+ "gpa_total": null,
+ "last_gpa": null,
+ "last_score100": null,
+ "last_credits": null,
+ "income_bracket": null,
+ "sido": "서울",
+ "sigungu": "관악구",
+ "housing": null,
+ "homeless": null,
+ "employed": null,
+ "business_owner": null,
+ "military": null,
+ "low_income": null,
+ "multi_child": null,
+ "disabled": null,
+ "interests": [
+  "AI·개발"
+ ]
+}
